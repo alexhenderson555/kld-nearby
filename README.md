@@ -1,16 +1,10 @@
-# kld-nearby
+# KLD Nearby
 
-[Интерактивное демо](https://alexeyfeskov.cv/#work/kld-nearby) · The bundled event is a fictional example.
+A two-tab mobile prototype for Kaliningrad. Pick a display name to join a shared city chat, or browse upcoming events by date. The chat uses Firestore. The event list uses a local sample file.
 
-A minimal Expo / React Native MVP for a single city (Kaliningrad): one city-wide anonymous group chat plus a static local events feed. Two tabs, nothing more.
+[Interactive demo](https://alexeyfeskov.cv/#work/kld-nearby) · [Chat screen](screens/ChatScreen.tsx) · [Event sorting](components/EventsUtils.ts) · [Firebase setup](lib/firebase.ts)
 
-This is deliberately a test of the core idea, not a platform. It intentionally has **no**:
-- geo-splitting or per-district chat rooms (one chat for the whole city)
-- hex-grid / map-based presence UI
-- online-user counts
-- message editing, deleting, or moderation tools
-- read receipts
-- a backend for events — the events list is a static local JSON file, not a live feed
+<img src="https://alexeyfeskov.cv/images/shots/kld-nearby-02-chat.webp" width="236" alt="City chat with a display name"> <img src="https://alexeyfeskov.cv/images/shots/kld-nearby-05-events.webp" width="236" alt="Local events feed"> <img src="https://alexeyfeskov.cv/images/shots/kld-nearby-06-events-scrolled.webp" width="236" alt="More upcoming events">
 
 ## What's here
 
@@ -21,13 +15,13 @@ This is deliberately a test of the core idea, not a platform. It intentionally h
 
 1. **Install dependencies** (from the project root):
    ```
-   npm install
+   npm ci
    ```
 
 2. **Create a free Firebase project**: go to https://console.firebase.google.com and create a new project.
 
 3. **Enable the two things this app needs**, inside that Firebase project:
-   - **Firestore Database** — Build → Firestore Database → Create database (test mode is fine for local dev).
+   - **Firestore Database** — Build → Firestore Database → Create database (use a separate development project with access rules).
    - **Anonymous authentication** — Build → Authentication → Sign-in method → enable "Anonymous".
 
 4. **Register a Web app** in the project: Project settings → General → Your apps → Add app → Web. Copy the resulting config values (apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId).
